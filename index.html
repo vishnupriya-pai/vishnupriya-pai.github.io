@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vishnupriya Pai — B.Tech CSE Portfolio</title>
+  <meta name="description" content="Portfolio of Vishnupriya Pai (R25EI057), 3rd Semester B.Tech CSE student at REVA University. Cybersecurity, Full-Stack Web Development, and Algorithmic Problem-Solving." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #09090b;
+      --bg-elev: #141418;
+      --bg-card: rgba(20, 20, 24, 0.85);
+      --border: rgba(255, 255, 255, 0.09);
+      --border-hover: rgba(167, 139, 250, 0.5);
+      --text: #e4e4e7;
+      --text-muted: #a1a1aa;
+      --heading: #fafafa;
+      --accent: #a78bfa;
+      --accent-2: #e879f9;
+      --accent-soft: rgba(167, 139, 250, 0.12);
+      --shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.75);
+      --grid-color: rgba(255, 255, 255, 0.03);
+    }
+
+    [data-theme="light"] {
+      --bg: #fafafa;
+      --bg-elev: #ffffff;
+      --bg-card: rgba(255, 255, 255, 0.92);
+      --border: rgba(24, 24, 27, 0.1);
+      --border-hover: rgba(124, 58, 237, 0.45);
+      --text: #3f3f46;
+      --text-muted: #71717a;
+      --heading: #18181b;
+      --accent: #7c3aed;
+      --accent-2: #c026d3;
+      --accent-soft: rgba(124, 58, 237, 0.1);
+      --shadow: 0 16px 36px -18px rgba(24, 24, 27, 0.14);
+      --grid-color: rgba(24, 24, 27, 0.03);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
+      background-size: 36px 36px;
+      color: var(--text);
+      line-height: 1.65;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    code, .mono {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .container {
+      width: min(1100px, 92%);
+      margin: 0 auto;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 1rem;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--heading);
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 0 12px var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.4rem;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .theme-btn {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      color: var(--heading);
+      padding: 0.42rem 0.78rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-1px);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 4.5rem 0 3.5rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 1.15rem;
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 4.5vw, 3.25rem);
+      line-height: 1.15;
+      font-weight: 800;
+      color: var(--heading);
+      letter-spacing: -0.025em;
+      margin-bottom: 1rem;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-sub {
+      font-size: 1.06rem;
+      color: var(--text-muted);
+      max-width: 60ch;
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.72rem 1.25rem;
+      border-radius: 10px;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.15s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #8b5cf6);
+      color: #09090b;
+      box-shadow: 0 10px 24px -10px rgba(167, 139, 250, 0.5);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      color: var(--heading);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-2px);
+    }
+
+    .profile-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.6rem;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .avatar-monogram {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      margin: 0 auto 1rem;
+      display: grid;
+      place-items: center;
+      font-size: 1.9rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #09090b;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent), 0 12px 28px -10px rgba(167, 139, 250, 0.5);
+    }
+
+    .profile-meta {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 0.35rem;
+    }
+
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.6rem;
+      margin-top: 1.25rem;
+      padding-top: 1.1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .stat-val {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--heading);
+    }
+
+    .stat-lbl {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* Sections */
+    section {
+      padding: 3.25rem 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .section-title {
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--heading);
+      letter-spacing: -0.015em;
+    }
+
+    .section-desc {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.4rem;
+      box-shadow: var(--shadow);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-3px);
+    }
+
+    /* About */
+    .about-box {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .goal-pill {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent-2);
+      background: color-mix(in srgb, var(--accent-2) 12%, transparent);
+      border: 1px solid color-mix(in srgb, var(--accent-2) 30%, transparent);
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }
+
+    /* Activities Timeline Grid */
+    .activities-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .act-badge {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 0.22rem 0.6rem;
+      border-radius: 6px;
+      margin-bottom: 0.75rem;
+    }
+
+    .card h3 {
+      font-size: 1.08rem;
+      color: var(--heading);
+      margin-bottom: 0.5rem;
+    }
+
+    .card p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .card-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      margin-top: 1rem;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .card-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Filter Pills */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+
+    .filter-btn {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 0.42rem 0.88rem;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      color: var(--accent);
+      border-color: var(--border-hover);
+      background: var(--accent-soft);
+    }
+
+    /* Projects */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .project-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .lang-tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.9rem;
+    }
+
+    .tag {
+      font-size: 0.74rem;
+      padding: 0.18rem 0.52rem;
+      border-radius: 6px;
+      background: color-mix(in srgb, var(--text-muted) 12%, transparent);
+      color: var(--text);
+    }
+
+    /* Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      gap: 1.15rem;
+    }
+
+    .skill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.75rem;
+    }
+
+    .skill-chip {
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 0.3rem 0.65rem;
+      border-radius: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--heading);
+    }
+
+    /* Contact & Footer */
+    .contact-card {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      background: linear-gradient(135deg, var(--bg-card), color-mix(in srgb, var(--accent) 8%, var(--bg-card)));
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 0;
+      margin-top: 2rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .toast {
+      position: fixed;
+      right: 1.25rem;
+      bottom: 1.25rem;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.8rem 1rem;
+      border-radius: 12px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border-hover);
+      color: var(--heading);
+      font-size: 0.86rem;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .toast a {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
+    @media (max-width: 820px) {
+      .hero-grid,
+      .about-box {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-dot"></span>
+        <span>Vishnupriya Pai</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#about">About</a>
+        <a href="#activities">Course Activities</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button id="themeToggle" class="theme-btn" type="button" aria-label="Toggle color theme">
+        <span id="themeIcon">☀️</span>
+        <span id="themeLabel">Light</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow mono">B.Tech CSE · 3rd Semester · Roll No: R25EI057</div>
+          <h1>
+            Hi, I'm <span class="gradient-text">Vishnupriya Pai</span>.<br />
+            Building secure systems &amp; full-stack software.
+          </h1>
+          <p class="hero-sub">
+            Computer Science &amp; Engineering student at REVA University passionate about
+            <strong>Cybersecurity</strong>, <strong>Full-Stack Web Development</strong>, and
+            algorithmic problem-solving in C++.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://github.com/vishnupriya-pai" target="_blank" rel="noopener noreferrer">
+              Explore GitHub
+            </a>
+            <a class="btn btn-secondary" href="https://www.hackerrank.com/profile/vishnupriyagpai1" target="_blank" rel="noopener noreferrer">
+              HackerRank Profile
+            </a>
+            <button class="btn btn-secondary email-action" type="button">
+              Email Me
+            </button>
+          </div>
+        </div>
+
+        <aside class="profile-card">
+          <div class="avatar-monogram" aria-hidden="true">VP</div>
+          <h2 style="font-size: 1.15rem; color: var(--heading);">Vishnupriya Pai</h2>
+          <p class="profile-meta mono">@vishnupriya-pai</p>
+          <p class="profile-meta">REVA University · B.Tech CSE</p>
+          <div class="stat-row">
+            <div>
+              <div class="stat-val">10</div>
+              <div class="stat-lbl">Public Repos</div>
+            </div>
+            <div>
+              <div class="stat-val">9+</div>
+              <div class="stat-lbl">LeetCode C++</div>
+            </div>
+            <div>
+              <div class="stat-val">SIH'26</div>
+              <div class="stat-lbl">Cybersecurity</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+      <div class="section-head">
+        <h2 class="section-title">About Me</h2>
+        <span class="section-desc mono">B.Tech CSE · REVA University</span>
+      </div>
+      <div class="about-box">
+        <div class="card">
+          <h3>Who I Am</h3>
+          <p>
+            I am a 3rd-semester B.Tech Computer Science and Engineering student at REVA University
+            focused on Cybersecurity and Full-Stack Web Development. I enjoy exploring how systems
+            operate underneath, identifying security vulnerabilities, and engineering clean,
+            user-friendly applications. Through course labs, hackathons, and daily DSA practice, I
+            continuously sharpen my problem-solving and collaborative software skills.
+          </p>
+        </div>
+        <div class="card">
+          <span class="goal-pill">Career &amp; Learning Goal</span>
+          <h3>Internship &amp; Growth Focus</h3>
+          <p>
+            Seeking an internship in <strong>Cybersecurity</strong> or
+            <strong>Full-Stack Web Development</strong> to apply my technical skills to real-world
+            products, while deepening my knowledge of Python, Cloud Computing, System Design, and
+            open-source engineering.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Course Activities Section (Activities 1–4) -->
+    <section id="activities">
+      <div class="section-head">
+        <h2 class="section-title">Portfolio Building Journey (Activities 1–4)</h2>
+        <span class="section-desc">GitHub &amp; DSA Milestones</span>
+      </div>
+      <div class="activities-grid">
+        <article class="card">
+          <span class="act-badge mono">Activities 1 &amp; 2 · Setup &amp; Hello World</span>
+          <h3>VS Code, Git &amp; GitHub Fundamentals</h3>
+          <p>
+            Configured VS Code, Git attribution, and GitHub (<code class="mono">@vishnupriya-pai</code>).
+            Built my foundational <code class="mono">hello.c</code> program alongside C++, Java,
+            and Python test files, and documented my engineering profile.
+          </p>
+          <a class="card-link" href="https://github.com/vishnupriya-pai/Portfolio-Building-Activity-" target="_blank" rel="noopener noreferrer">
+            View Portfolio-Building-Activity- →
+          </a>
+        </article>
+
+        <article class="card">
+          <span class="act-badge mono">Activity 3 · Collaboration Log</span>
+          <h3>VS Code Live Share &amp; GitLens Pair Programming</h3>
+          <p>
+            Extended <code class="mono">hello.c</code> through real-time pair programming in VS Code
+            Live Share by designing and testing a <code class="mono">greet(const char *name)</code>
+            function, using GitLens blame and commit history to track authorship.
+          </p>
+          <a class="card-link" href="https://github.com/vishnupriya-pai/Portfolio-Building-Activity-#activity-5-collaboration-log" target="_blank" rel="noopener noreferrer">
+            Read Collaboration Log →
+          </a>
+        </article>
+
+        <article class="card">
+          <span class="act-badge mono">Activity 4 · DSA Practice</span>
+          <h3>LeetCode Solutions Repository</h3>
+          <p>
+            Maintained a C++17 practice log with standalone <code class="mono">assert</code> test
+            suites and a <code class="mono">PROGRESS.md</code> tracker covering 9 solved problems
+            across Arrays, Strings, Searching, Stacks, and Linked Lists.
+          </p>
+          <a class="card-link" href="https://github.com/vishnupriya-pai/leetcode-solutions" target="_blank" rel="noopener noreferrer">
+            View leetcode-solutions →
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Featured Projects &amp; Repositories</h2>
+          <p class="section-desc">All repositories verified from <code class="mono">github.com/vishnupriya-pai</code></p>
+        </div>
+        <div class="filter-bar" role="group" aria-label="Filter projects by category">
+          <button class="filter-btn active" type="button" data-filter="all">All</button>
+          <button class="filter-btn" type="button" data-filter="security">Cybersecurity</button>
+          <button class="filter-btn" type="button" data-filter="fullstack">Full-Stack &amp; Systems</button>
+          <button class="filter-btn" type="button" data-filter="coursework">Coursework &amp; DSA</button>
+        </div>
+      </div>
+
+      <div class="projects-grid" id="projectsGrid">
+        <article class="card project-card" data-category="fullstack">
+          <div class="project-top">
+            <h3>SkillGap AI (SkillBuild--AI)</h3>
+            <span class="lang-tag mono">TypeScript</span>
+          </div>
+          <p>
+            Full-stack career intelligence &amp; skill-gap platform built with Next.js 15,
+            TypeScript, Tailwind CSS, Supabase (<code class="mono">pgvector</code>), and Google
+            Gemini—featuring PDF/DOCX resume parsing, semantic gap audits, 4/8/12-week learning
+            roadmaps, and an AI mock interview studio.
+          </p>
+          <div class="tag-row">
+            <span class="tag">Next.js 15</span>
+            <span class="tag">Supabase pgvector</span>
+            <span class="tag">Google Gemini</span>
+          </div>
+          <a class="card-link" href="https://github.com/vishnupriya-pai/SkillBuild--AI" target="_blank" rel="noopener noreferrer">
+            Repository (Private / GitHub) →
+          </a>
+        </article>
+
+        <article class="card project-card" data-category="security">
+          <div class="project-top">
+            <h3>AI Multi-Vendor Network Security Auditor</h3>
+            <span class="lang-tag mono">Python</span>
+          </div>
+          <p>
+            Built for <strong>Smart India Hackathon 2026 (SIH26155 · NTRO)</strong>. Converts
+            proprietary network-device configs into a vendor-agnostic Security Baseline Model (SBM)
+            with human-in-the-loop AI and evidence-backed remediation.
+          </p>
+          <div class="tag-row">
+            <span class="tag">SIH 2026</span>
+            <span class="tag">Network Security</span>
+            <span class="tag">Docker</span>
+          </div>
+          <a class="card-link" href="https://github.com/vishnupriya-pai/AI-Multivendor-Compliance-Engine-" target="_blank" rel="noopener noreferrer">
+            Repository →
+          </a>
+        </article>
+
+        <article class="card project-card" data-category="fullstack">
+          <div class="project-top">
+            <h3>CareerBridge Job &amp; Referral Portal</h3>
+            <span class="lang-tag mono">JavaScript</span>
+          </div>
+          <p>
+            Full-stack job application portal built with React, Vite, and Supabase (Row-Level
+            Security &amp; Edge Functions), featuring candidate, coordinator, and admin workspaces,
+            referral workflows, and Razorpay checkout.
+          </p>
+          <div class="tag-row">
+            <span class="tag">React</span>
+            <span class="tag">Vite</span>
+            <span class="tag">Supabase</span>
+          </div>
+          <a class="card-link" href="https://github.com/vishnupriya-pai/Career-Bridge" target="_blank" rel="noopener noreferrer">
+            Repository →
+          </a>
+        </article>
+
+        <article class="card project-card" data-category="security">
+          <div class="project-top">
+            <h3>Phishing URL Awareness Checker</h3>
+            <span class="lang-tag mono">Python</span>
+          </div>
+          <p>
+            Defensive cybersecurity Streamlit web app and CLI tool that inspects URLs for suspicious
+            heuristics—such as <code class="mono">@</code> symbols, IPv4 hostnames, punycode
+            (<code class="mono">xn--</code>), excessive length, and plain HTTP—without opening links.
+          </p>
+          <div class="tag-row">
+            <span class="tag">Streamlit</span>
+            <span class="tag">CLI</span>
+            <span class="tag">URL Analysis</span>
+          </div>
+          <a class="card-link" href="https://github.com/vishnupriya-pai/Phishing-URL-Detector" target="_blank" rel="noopener noreferrer">
+            Repository →
+          </a>
+        </article>
+
+        <article class="card project-card" data-category="security">
+          <div class="project-top">
+            <h3>Password Security Analyzer</h3>
+            <span class="lang-tag mono">Python</span>
+          </div>
+          <p>
+            Privacy-conscious Streamlit security tool that evaluates password strength beyond length,
+            estimates entropy, flags weak patterns, gives actionable recommendations, and generates
+            strong random passwords.
+          </p>
+          <div class="tag-row">
+            <span class="tag">Entropy</span>
+            <span class="tag">Streamlit</span>
+            <span class="tag">AppSec</span>
+          </div>
+          <a class="card-link" href="https://github.com/vishnupriya-pai/Password-Security-Analyzer" target="_blank" rel="noopener noreferrer">
+            Repository →
+          </a>
+        </article>
+
+        <article class="card project-card" data-category="fullstack">
+          <div class="project-top">
+            <h3>2D Terminal Graphics Editor</h3>
+            <span class="lang-tag mono">C</span>
+          </div>
+          <p>
+            Interactive vector-to-raster 2D graphics engine and Text User Interface in standard C
+            that rasterizes lines, rectangles, circles, and triangles onto an 80×24 grid using raw
+            ANSI escape sequences.
+          </p>
+          <div class="tag-row">
+            <span class="tag">ANSI TUI</span>
+            <span class="tag">Rasterization</span>
+            <span class="tag">Systems C</span>
+          </div>
+          <a class="card-link" href="https://github.com/vishnupriya-pai/2D-Graphics-Editor" target="_blank" rel="noopener noreferrer">
+            Repository →
+          </a>
+        </article>
+
+        <article class="card project-card" data-category="fullstack">
+          <div class="project-top">
+            <h3>Privashield</h3>
+            <span class="lang-tag mono">TypeScript</span>
+          </div>
+          <p>
+            Cross-platform Expo &amp; TypeScript application with an integrated Python backend
+            analyzer workspace, structured with file-based routing and modular components.
+          </p>
+          <div class="tag-row">
+            <span class="tag">Expo</span>
+            <span class="tag">TypeScript</span>
+            <span class="tag">Python</span>
+          </div>
+          <a class="card-link" href="https://github.com/vishnupriya-pai/Privashield" target="_blank" rel="noopener noreferrer">
+            Repository →
+          </a>
+        </article>
+
+        <article class="card project-card" data-category="coursework">
+          <div class="project-top">
+            <h3>HackerRank 3rd-Sem Portfolio</h3>
+            <span class="lang-tag mono">C++</span>
+          </div>
+          <p>
+            Algorithmic problem-solving repository with documented time and space complexity
+            analyses for 2D matrices, dynamic arrays, time conversion, and sparse array queries.
+          </p>
+          <div class="tag-row">
+            <span class="tag">C++</span>
+            <span class="tag">Complexity Analysis</span>
+          </div>
+          <a class="card-link" href="https://github.com/vishnupriya-pai/HackerRank-3rdSem-Portfolio" target="_blank" rel="noopener noreferrer">
+            Repository →
+          </a>
+        </article>
+
+        <article class="card project-card" data-category="coursework">
+          <div class="project-top">
+            <h3>R25EI057 Engineering Portfolio</h3>
+            <span class="lang-tag mono">Markdown</span>
+          </div>
+          <p>
+            GitHub fundamentals portfolio documenting engineering milestones including Tattva,
+            CareerBridge, an ESP32 Smart Medicine Reminder System, and cybersecurity utilities.
+          </p>
+          <div class="tag-row">
+            <span class="tag">GitHub Fundamentals</span>
+            <span class="tag">IoT / ESP32</span>
+          </div>
+          <a class="card-link" href="https://github.com/vishnupriya-pai/R25EI057" target="_blank" rel="noopener noreferrer">
+            Repository →
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+      <div class="section-head">
+        <h2 class="section-title">Technical Skills</h2>
+        <span class="section-desc">Languages, frameworks, security &amp; tooling</span>
+      </div>
+      <div class="skills-grid">
+        <div class="card">
+          <h3>Languages</h3>
+          <div class="skill-list">
+            <span class="skill-chip">C</span>
+            <span class="skill-chip">C++ (C++17)</span>
+            <span class="skill-chip">Python</span>
+            <span class="skill-chip">JavaScript</span>
+            <span class="skill-chip">TypeScript</span>
+            <span class="skill-chip">HTML &amp; CSS</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Frameworks &amp; Backend</h3>
+          <div class="skill-list">
+            <span class="skill-chip">Next.js 15</span>
+            <span class="skill-chip">React</span>
+            <span class="skill-chip">Vite</span>
+            <span class="skill-chip">Tailwind CSS</span>
+            <span class="skill-chip">Streamlit</span>
+            <span class="skill-chip">Expo</span>
+            <span class="skill-chip">Supabase</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Domains</h3>
+          <div class="skill-list">
+            <span class="skill-chip">Cybersecurity</span>
+            <span class="skill-chip">Full-Stack Web</span>
+            <span class="skill-chip">DSA</span>
+            <span class="skill-chip">Network Auditing</span>
+            <span class="skill-chip">ESP32 / IoT</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Developer Tools</h3>
+          <div class="skill-list">
+            <span class="skill-chip">Git &amp; GitHub</span>
+            <span class="skill-chip">VS Code</span>
+            <span class="skill-chip">GitLens</span>
+            <span class="skill-chip">Live Share</span>
+            <span class="skill-chip">Docker</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+      <div class="card contact-card">
+        <div>
+          <h2 class="section-title" style="margin-bottom: 0.35rem;">Let's Connect</h2>
+          <p class="section-desc">
+            Open to Cybersecurity &amp; Full-Stack Development internships and open-source collaboration.
+          </p>
+        </div>
+        <div class="hero-actions">
+          <button class="btn btn-primary email-action" type="button">vishnupriyagpaimes40@gmail.com</button>
+          <a class="btn btn-secondary" href="https://github.com/vishnupriya-pai" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="btn btn-secondary" href="https://www.hackerrank.com/profile/vishnupriyagpai1" target="_blank" rel="noopener noreferrer">HackerRank</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="emailToast" class="toast" role="status" aria-live="polite">
+    <span>Copied <code class="mono">vishnupriyagpaimes40@gmail.com</code></span>
+    <a href="https://mail.google.com/mail/?view=cm&to=vishnupriyagpaimes40@gmail.com" target="_blank" rel="noopener noreferrer">Open in Gmail</a>
+  </div>
+
+  <footer>
+    <div class="container">
+      <p>Built by Vishnupriya Pai · B.Tech CSE, REVA University</p>
+    </div>
+  </footer>
+
+  <script>
+    // Theme toggle with localStorage persistence
+    const root = document.documentElement;
+    const themeBtn = document.getElementById("themeToggle");
+    const themeIcon = document.getElementById("themeIcon");
+    const themeLabel = document.getElementById("themeLabel");
+
+    function applyTheme(theme) {
+      root.setAttribute("data-theme", theme);
+      localStorage.setItem("vp-portfolio-theme", theme);
+      if (theme === "light") {
+        themeIcon.textContent = "🌙";
+        themeLabel.textContent = "Dark";
+      } else {
+        themeIcon.textContent = "☀️";
+        themeLabel.textContent = "Light";
+      }
+    }
+
+    const savedTheme = localStorage.getItem("vp-portfolio-theme") || "dark";
+    applyTheme(savedTheme);
+
+    themeBtn.addEventListener("click", () => {
+      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      applyTheme(next);
+    });
+
+    // Interactive project category filtering
+    const filterBtns = document.querySelectorAll(".filter-btn");
+    const projectCards = document.querySelectorAll(".project-card");
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterBtns.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const category = btn.getAttribute("data-filter");
+
+        projectCards.forEach((card) => {
+          const matches = category === "all" || card.getAttribute("data-category") === category;
+          card.style.display = matches ? "block" : "none";
+        });
+      });
+    });
+
+    // Email copy + Gmail fallback toast (for browsers without a mailto handler)
+    const emailToast = document.getElementById("emailToast");
+    let toastTimer;
+
+    document.querySelectorAll(".email-action").forEach((link) => {
+      link.addEventListener("click", () => {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText("vishnupriyagpaimes40@gmail.com").catch(() => {});
+        }
+        emailToast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          emailToast.classList.remove("show");
+        }, 5000);
+      });
+    });
+  </script>
+</body>
+</html>
